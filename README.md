@@ -1,61 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Real Estate Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel web application for browsing and managing real estate listings. It provides public property discovery alongside dedicated workflows for customers, agents, and administrators.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Browse and search property listings, locations, and agent profiles.
+- View property details and contact agents about a listing.
+- Customer accounts with profiles, wishlists, and agent messaging.
+- Agent dashboards for managing listings, photo and video galleries, messages, orders, and subscription payments.
+- Admin tools for managing properties, agents, customers, packages, locations, property types, amenities, orders, and site content.
+- Public blog, FAQs, testimonials, contact form, and email subscriptions.
+- PayPal and Stripe payment integrations for agent subscriptions.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technology
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2+ and Laravel 12
+- SQLite by default (configurable for other Laravel-supported databases)
+- Vite, Tailwind CSS 4, and Node.js/npm
+- PayPal and Stripe PHP SDKs
 
-## Learning Laravel
+## Getting started
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Requirements
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Install PHP 8.2 or newer, Composer, and Node.js with npm. Make sure the PHP extensions required by Laravel and the selected database driver are enabled.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Install
 
-## Laravel Sponsors
+```bash
+git clone https://github.com/Himel-032/Realstate-Management-System.git
+cd Realstate-Management-System
+composer install
+npm install
+cp .env.example .env
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+The example environment uses SQLite. Create the database file if it does not exist, then generate the application key and run the migrations and seeders:
 
-### Premium Partners
+```bash
+touch database/database.sqlite
+php artisan key:generate
+php artisan migrate --seed
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+To use another database, update the `DB_*` settings in `.env` before running migrations. The database seeder creates an initial administrator account; review `database/seeders/AdminSeeder.php` and change the seeded credentials before using the application outside local development.
 
-## Contributing
+### Run locally
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Start the Laravel server, queue worker, log viewer, and Vite development server together:
 
-## Code of Conduct
+```bash
+composer run dev
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Alternatively, run `php artisan serve` and `npm run dev` in separate terminals. Build frontend assets for deployment with:
 
-## Security Vulnerabilities
+```bash
+npm run build
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Configure mail and payment provider credentials in your environment before using email verification or PayPal/Stripe checkout. Do not commit real credentials to the repository.
+
+## Tests
+
+Run the Laravel test suite with:
+
+```bash
+composer test
+```
+
+## Project structure
+
+- `app/Http/Controllers` - public, customer, agent, and admin request handling
+- `app/Models` - application data models
+- `database/migrations` - database schema
+- `database/seeders` - initial application data
+- `resources/views` - Blade templates for the public site and dashboards
+- `routes/web.php` - web routes
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+See the repository for licensing information.
